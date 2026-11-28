@@ -102,10 +102,10 @@ nav.top .me{font-family:Manrope,sans-serif;font-size:18px;font-weight:700;color:
 .life .card svg{width:22px;height:22px;color:var(--acc);flex:none}
 .travel{grid-column:1/-1}
 /* garden */
-.garden{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(24px,4vw,48px);align-items:start}
-.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 14px}
-.picks button{min-height:96px;text-align:center;line-height:1.2;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 14px "Hanken Grotesk",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 4px;transition:transform .15s,background .2s}
-.picks button svg{width:40px;height:48px}
+.garden{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,48px);align-items:start}
+.picks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:18px 0 14px}
+.picks button{min-height:104px;text-align:center;line-height:1.15;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 13px "Hanken Grotesk",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 4px;transition:transform .15s,background .2s}
+.picks button svg{width:34px;height:42px;flex:none}
 .picks button:hover:not(:disabled){transform:translateY(-3px);background:var(--acc-soft)}
 .picks button:disabled{opacity:.5;cursor:not-allowed}
 .fig{position:relative;height:300px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:linear-gradient(to bottom,var(--panel) 0 72%,var(--acc-soft) 72%)}
@@ -131,7 +131,7 @@ nav.top .me{font-family:Manrope,sans-serif;font-size:18px;font-weight:700;color:
 footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
 .hide{display:none!important}
 @media(max-width:860px){.feat,.contact,.garden{grid-template-columns:1fr}.job{grid-template-columns:1fr;gap:4px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div{padding-bottom:12px}.life{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){.grid,.skills,.life{grid-template-columns:1fr}.themes{grid-template-columns:1fr 1fr}.th .lbl span:last-child{display:none}.stamp{width:calc(50% - 7px)}.picks{gap:6px}.picks button{min-height:88px;font-size:13px}}
+@media(max-width:640px){.grid,.skills,.life{grid-template-columns:1fr}.themes{grid-template-columns:1fr 1fr}.th .lbl span:last-child{display:none}.stamp{width:calc(50% - 7px)}.picks{gap:4px}.picks button{min-height:92px;font-size:11.5px;padding:6px 2px}.picks button svg{width:26px;height:34px}}
 @media(max-width:600px){.links{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tiles i,.stamp,body{transition:none}}
 </style>
@@ -286,7 +286,7 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color
 
 <section class="band" id="garden"><div class="wrap garden">
   <div>
-    <h2>Before you go, plant a flower</h2>
+    <h2>One last thing: plant a flower</h2>
     <p class="mut">Pick one and it blooms in a garden planted by everyone who visits this page. Bruno, my dog back home in India, is in charge of looking after it. Say hi to him.</p>
     <div class="picks" id="picks" role="group" aria-label="Choose a flower"></div>
     <div class="msg" id="msg" role="status"></div>
@@ -390,7 +390,9 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color
       <path d="M${x} ${y - h * .38}q11 -8 16 1q-9 6 -16 -1z" fill="#6f9460"/>
       ${head(k, x, top)}</g>`;
   }
-  $("picks").innerHTML = FLOWERS.map((n, k) => `<button type="button" data-k="${k}" aria-label="Plant ${n === "Lily of the valley" ? "lily of the valley" : "a " + n.toLowerCase()}"><svg viewBox="0 0 40 50" aria-hidden="true">${flower(k, 20, 48, 30)}</svg>${n}</button>`).join("");
+  // Rose (3) is retired from the picker; any roses already planted still bloom in the garden.
+  const PICKABLE = [0, 1, 2, 4, 5];
+  $("picks").innerHTML = PICKABLE.map(k => [FLOWERS[k], k]).map(([n, k]) => `<button type="button" data-k="${k}" aria-label="Plant ${n === "Lily of the valley" ? "lily of the valley" : "a " + n.toLowerCase()}"><svg viewBox="0 0 40 50" aria-hidden="true">${flower(k, 20, 48, 30)}</svg>${n}</button>`).join("");
 
   const rnd = (i, s) => { const v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); };
   let W = 0, H = 0, ground = 0;
