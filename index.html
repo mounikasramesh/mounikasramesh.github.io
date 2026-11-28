@@ -15,11 +15,11 @@
 /* VOICE: warm, clear and quietly confident; an auditor's precision with a person behind it
    IDEA: a well-kept field notebook: controls tested, places stamped, a garden planted by visitors
    PICTURE: the 93 ISO/IEC 27001:2022 Annex A controls as a tile field, swept once as if tested; a visitor garden with Bruno at the end
-   COLOUR and TYPE: grey-beige paper with dark taupe ink and accent; night is the same hue, deepened. Manrope + Hanken Grotesk
+   COLOUR and TYPE: grey-beige paper with dark taupe ink; night is a warm neutral charcoal with soft sand accents. Manrope + Hanken Grotesk
    LAYOUT: intro above the control field, then projects, experience, skills, education, life, the garden, contact */
 :root{color-scheme:light dark;
---bg:light-dark(#ebe7e1,#1c1916);--panel:light-dark(#f5f2ed,#25211d);--ink:light-dark(#29251f,#ece6dc);--mut:light-dark(#6c645a,#a89e91);
---line:light-dark(#d8d1c6,#38322c);--acc:light-dark(#5a4c3e,#d2c1aa);--acc-soft:light-dark(#ddd5c9,#332c25);--tile:light-dark(#cfc6b9,#3a332c)}
+--bg:light-dark(#ebe7e1,#262624);--panel:light-dark(#f5f2ed,#30302e);--ink:light-dark(#29251f,#f5f4ef);--mut:light-dark(#6c645a,#aeaba3);
+--line:light-dark(#d8d1c6,#41403c);--acc:light-dark(#5a4c3e,#e6d7c1);--acc-soft:light-dark(#ddd5c9,#3b3935);--tile:light-dark(#cfc6b9,#4a4944);--gold:light-dark(#a8781f,#e8bd5a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -76,7 +76,13 @@ nav.top .me{font-family:Manrope,sans-serif;font-size:18px;font-weight:700;color:
 .job:first-of-type{border-top:0;padding-top:0}
 .job .when{font-size:15px;color:var(--mut)}
 .job ul{margin:12px 0 0;padding-left:20px}.job li{margin:8px 0;font-size:16px}
-.award{display:inline-block;margin-top:10px;font-size:14px;font-weight:600;color:var(--acc)}
+.award{display:inline-flex;align-items:center;gap:14px;margin-top:16px;padding:12px 18px 12px 12px;border-radius:14px;background:color-mix(in srgb,var(--gold) 14%,var(--panel));border:1px solid color-mix(in srgb,var(--gold) 45%,transparent)}
+.award svg{flex:none;width:44px;height:44px;color:var(--gold)}
+.award b{display:block;font-family:Manrope,sans-serif;font-size:16px}
+.award span{display:block;font-size:14px;color:var(--mut)}
+.award:hover svg{animation:shine .8s ease}
+@keyframes shine{50%{transform:rotate(-8deg) scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.award:hover svg{animation:none}}
 .skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
 .skills h3{font-size:16px;margin-bottom:4px}
 .cert{display:flex;gap:16px;align-items:center;padding:20px 24px;border-radius:14px;background:var(--acc-soft);margin-bottom:32px}
@@ -202,7 +208,10 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color
         <li>Supported cyber resilience assessments and tabletop exercises across Proofpoint and Zscaler environments, using DREAD threat modeling to surface incident response and vendor-dependency gaps.</li>
         <li>Mapped controls to ISO 27001 and mentored 10+ colleagues on framework requirements.</li>
       </ul>
-      <span class="award">EY Client Extraordinaire Award</span>
+      <div class="award">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 4h16l-4 14h-8z" fill="currentColor" opacity=".35"/><path d="M12 4h8l4 14M36 4h-8l-4 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="24" cy="31" r="13" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="24" cy="31" r="8.5" fill="currentColor" opacity=".2"/><path d="m24 24.5 2 4.2 4.6.6-3.4 3.2.9 4.5-4.1-2.3-4.1 2.3.9-4.5-3.4-3.2 4.6-.6z" fill="currentColor"/></svg>
+        <div><b>EY Client Extraordinaire Award</b><span>For leading ITGC and SOX testing across 50+ applications</span></div>
+      </div>
     </div>
   </div>
   <div class="job">
