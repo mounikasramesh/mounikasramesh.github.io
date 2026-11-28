@@ -103,8 +103,8 @@ nav.top .me{font-family:Manrope,sans-serif;font-size:18px;font-weight:700;color:
 .travel{grid-column:1/-1}
 /* garden */
 .garden{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(24px,4vw,48px);align-items:start}
-.picks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:18px 0 14px}
-.picks button{min-height:92px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 14px "Hanken Grotesk",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 4px;transition:transform .15s,background .2s}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 14px}
+.picks button{min-height:96px;text-align:center;line-height:1.2;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 14px "Hanken Grotesk",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 4px;transition:transform .15s,background .2s}
 .picks button svg{width:40px;height:48px}
 .picks button:hover:not(:disabled){transform:translateY(-3px);background:var(--acc-soft)}
 .picks button:disabled{opacity:.5;cursor:not-allowed}
@@ -131,7 +131,7 @@ nav.top .me{font-family:Manrope,sans-serif;font-size:18px;font-weight:700;color:
 footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
 .hide{display:none!important}
 @media(max-width:860px){.feat,.contact,.garden{grid-template-columns:1fr}.job{grid-template-columns:1fr;gap:4px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div{padding-bottom:12px}.life{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){.grid,.skills,.life{grid-template-columns:1fr}.themes{grid-template-columns:1fr 1fr}.th .lbl span:last-child{display:none}.stamp{width:calc(50% - 7px)}.picks{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.picks button{min-height:78px;font-size:12px}.picks button svg{width:30px;height:38px}}
+@media(max-width:640px){.grid,.skills,.life{grid-template-columns:1fr}.themes{grid-template-columns:1fr 1fr}.th .lbl span:last-child{display:none}.stamp{width:calc(50% - 7px)}.picks{gap:6px}.picks button{min-height:88px;font-size:13px}}
 @media(max-width:600px){.links{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tiles i,.stamp,body{transition:none}}
 </style>
@@ -319,8 +319,8 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color
   // Shared garden storage. Leave blank and each visitor only sees their
   // own flower. Fill in from your Supabase project (see SETUP.md) to make
   // the garden shared by everyone. The anon key is meant to be public;
-  // the database rules only allow adding a number from 0 to 4.
-  const GARDEN_DB = { url: "", anonKey: "" };
+  // the database rules only allow adding a number from 0 to 5.
+  const GARDEN_DB = { url: "https://zweqeqwkavgislkkshgu.supabase.co", anonKey: "sb_publishable_29c34_R3dyreEpE4mmQmvA_v6hc3-sc" };
   // ---------------------------------------------------------------
 
   const $ = id => document.getElementById(id);
@@ -353,18 +353,35 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color
   $("stamps").innerHTML = STAMPS.map(([n, s, ic, next], i) => `<div class="stamp${next ? " next" : ""}" style="--r:${[-3, 2, -1.5, 3, -2][i]}deg">${ic}<b>${n}</b><small>${s}</small></div>`).join("");
 
   // ---- the garden
-  const FLOWERS = ["Daisy", "Tulip", "Sunflower", "Poppy", "Lavender"];
+  const FLOWERS = ["Tulip", "Orchid", "Lily of the valley", "Rose", "Lavender", "Sunflower"];
   const BRUNO = { tan: "#c8843f", saddle: "#2d2621", white: "#f8f3ea", ear: "#9c5f2a", line: "#d6c9b5", name: "Bruno" }; // a tricolour beagle
   let beds = [], shared = false, fresh = -1;
-  const mine = () => store.get("garden-flower");
+  const mine = () => store.get("garden-flower-v2");
 
   function head(k, x, y) {
     const ring = (n, r, rx, ry, fill, stroke = "") => Array.from({ length: n }, (_, j) => `<ellipse cx="${x}" cy="${y - r}" rx="${rx}" ry="${ry}" fill="${fill}" ${stroke} transform="rotate(${j * 360 / n} ${x} ${y})"/>`).join("");
-    if (k === 0) return ring(9, 8, 3.6, 7, "#fbf9f4", 'stroke="#d9d0c1" stroke-width=".8"') + `<circle cx="${x}" cy="${y}" r="4.6" fill="#e7b23c"/>`;
-    if (k === 1) return `<path d="M${x - 8} ${y - 9}q1 15 8 15q7 0 8-15l-4 5-4-7-4 7z" fill="#e2707e"/><path d="M${x} ${y - 11}l-3 6 3 7 3-7z" fill="#c95564"/>`;
-    if (k === 2) return ring(13, 10, 3.4, 7.4, "#f1b531") + `<circle cx="${x}" cy="${y}" r="6.5" fill="#6b4a2b"/>`;
-    if (k === 3) return ring(5, 5.5, 6.5, 6.5, "#d8553f") + `<circle cx="${x}" cy="${y}" r="3" fill="#2b2320"/>`;
-    return Array.from({ length: 7 }, (_, j) => `<ellipse cx="${x + (j % 2 ? 2.5 : -2.5)}" cy="${y - j * 4.6}" rx="3.2" ry="2.6" fill="#9a83c8"/>`).join("");
+    const petal = (ang, r, rx, ry, fill) => `<ellipse cx="${x}" cy="${y - r}" rx="${rx}" ry="${ry}" fill="${fill}" transform="rotate(${ang} ${x} ${y})"/>`;
+    if (k === 0) // tulip
+      return `<path d="M${x - 8} ${y - 9}q1 15 8 15q7 0 8-15l-4 5-4-7-4 7z" fill="#e2707e"/><path d="M${x} ${y - 11}l-3 6 3 7 3-7z" fill="#c95564"/>`;
+    if (k === 1) // orchid: Singapore's purple Vanda Miss Joaquim
+      return petal(0, 7, 3.6, 7, "#c98ad0") + petal(140, 7, 3.6, 7, "#c98ad0") + petal(220, 7, 3.6, 7, "#c98ad0")
+        + petal(-70, 6, 4.6, 6.4, "#b25fb8") + petal(70, 6, 4.6, 6.4, "#b25fb8")
+        + `<ellipse cx="${x}" cy="${y + 4.5}" rx="5.2" ry="4.4" fill="#7e2f86"/><circle cx="${x}" cy="${y}" r="2" fill="#f3d36b"/>`;
+    if (k === 2) { // lily of the valley: white bells hanging from an arching stem
+      let o = `<path d="M${x} ${y + 2}q2 -8 13 -6" fill="none" stroke="#5f8150" stroke-width="1.6" stroke-linecap="round"/>`;
+      [[1, 1], [4.5, -3.2], [8.5, -4.6], [12.5, -4]].forEach(([dx, dy], j) => {
+        const bx = x + dx, by = y + dy + 4.5, r = 3.1 - j * .3;
+        o += `<line x1="${bx}" y1="${by - 3.4}" x2="${bx}" y2="${by - r}" stroke="#5f8150" stroke-width="1"/><path d="M${bx - r} ${by}a${r} ${r} 0 0 1 ${2 * r} 0l.6 1.3-1 .1-.4 .9-.6-.9-.6 .9-.4-.9-1-.1z" fill="#fbfaf5" stroke="#d9d0c1" stroke-width=".6"/>`;
+      });
+      return o;
+    }
+    if (k === 3) // rose
+      return `<path d="M${x - 6} ${y + 3}q-3 -8 3 -11M${x + 6} ${y + 3}q3 -8 -3 -11" fill="none" stroke="#5f8150" stroke-width="2" stroke-linecap="round"/><circle cx="${x}" cy="${y - 2}" r="7.6" fill="#c63349"/>
+        <path d="M${x - 4.5} ${y - 1}q0 -6 5 -6q5 0 4.6 4.5q-.4 3.6 -4 3.4q-3 -.2 -2.8 -2.6q.2 -1.8 2 -1.7" fill="none" stroke="#8e1c30" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M${x - 7.2} ${y - 1}q1.5 6 7.2 6q5.8 0 7.2 -6" fill="none" stroke="#8e1c30" stroke-width="1.1"/>`;
+    if (k === 4) // lavender
+      return Array.from({ length: 7 }, (_, j) => `<ellipse cx="${x + (j % 2 ? 2.5 : -2.5)}" cy="${y - j * 4.6}" rx="3.2" ry="2.6" fill="#9a83c8"/>`).join("");
+    return ring(13, 10, 3.4, 7.4, "#f1b531") + `<circle cx="${x}" cy="${y}" r="6.5" fill="#6b4a2b"/>`; // sunflower
   }
   function flower(k, x, y, h, cls = "") {
     const top = y - h;
@@ -373,7 +390,7 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color
       <path d="M${x} ${y - h * .38}q11 -8 16 1q-9 6 -16 -1z" fill="#6f9460"/>
       ${head(k, x, top)}</g>`;
   }
-  $("picks").innerHTML = FLOWERS.map((n, k) => `<button type="button" data-k="${k}" aria-label="Plant a ${n.toLowerCase()}"><svg viewBox="0 0 40 50" aria-hidden="true">${flower(k, 20, 48, 30)}</svg>${n}</button>`).join("");
+  $("picks").innerHTML = FLOWERS.map((n, k) => `<button type="button" data-k="${k}" aria-label="Plant ${n === "Lily of the valley" ? "lily of the valley" : "a " + n.toLowerCase()}"><svg viewBox="0 0 40 50" aria-hidden="true">${flower(k, 20, 48, 30)}</svg>${n}</button>`).join("");
 
   const rnd = (i, s) => { const v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); };
   let W = 0, H = 0, ground = 0;
@@ -438,13 +455,13 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color
     $("picks").querySelectorAll("button").forEach(b => (b.disabled = done));
     if (done && !$("msg").textContent) $("msg").textContent = `You planted a ${FLOWERS[+mine()].toLowerCase()}. Thank you!`;
   }
-  const api = (path, opts = {}) => fetch(`${GARDEN_DB.url}/rest/v1/${path}`, { ...opts, headers: { apikey: GARDEN_DB.anonKey, Authorization: `Bearer ${GARDEN_DB.anonKey}`, "Content-Type": "application/json", ...(opts.headers || {}) } });
+  const api = (path, opts = {}) => fetch(`${GARDEN_DB.url}/rest/v1/${path}`, { ...opts, headers: { apikey: GARDEN_DB.anonKey, ...(GARDEN_DB.anonKey.startsWith("eyJ") ? { Authorization: `Bearer ${GARDEN_DB.anonKey}` } : {}), "Content-Type": "application/json", ...(opts.headers || {}) } });
   async function load() {
     if (GARDEN_DB.url && GARDEN_DB.anonKey) {
       try {
         const r = await api("garden_flowers?select=kind&order=id.asc&limit=2000");
         if (!r.ok) throw new Error(r.status);
-        beds = (await r.json()).map(f => f.kind).filter(k => Number.isInteger(k) && k >= 0 && k <= 4);
+        beds = (await r.json()).map(f => f.kind).filter(k => Number.isInteger(k) && k >= 0 && k <= 5);
         shared = true;
       } catch (e) { shared = false; }
     }
@@ -461,7 +478,7 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color
         if (!r.ok) throw new Error(r.status);
       } catch (err) { $("msg").textContent = "The garden is busy right now. Try again in a minute."; renderCount(); return; }
     }
-    store.set("garden-flower", String(k));
+    store.set("garden-flower-v2", String(k));
     beds.push(k); fresh = beds.length - 1;
     $("msg").textContent = `Your ${FLOWERS[k].toLowerCase()} is blooming. ${BRUNO.name} approves.`;
     renderCount(); drawGarden();
