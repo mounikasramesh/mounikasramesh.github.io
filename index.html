@@ -89,15 +89,49 @@ nav.top .me{font-family:Manrope,sans-serif;font-size:18px;font-weight:700;color:
 .cert svg{flex:none;color:var(--acc)}
 .list{list-style:none;padding:0;margin:0}.list li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
 .list li span:last-child{color:var(--mut);white-space:nowrap;font-size:15px}
+/* leadership */
+.lead-intro{max-width:66ch;margin:-12px 0 32px}
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.group{padding:26px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.group>h3{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.group>h3 svg{width:22px;height:22px;color:var(--acc);flex:none}
+.item{padding:14px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.item .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.item b{font-weight:600}
+.item .yr{font-size:14px;color:var(--mut);white-space:nowrap}
+.item .role{font-size:15px;color:var(--mut)}
+.item p{font-size:16px;margin:6px 0 0}
+.item .row b{min-width:0}
+@media(max-width:640px){.group{padding:20px 18px}.item .yr{font-size:13px}}
+.soon{display:inline-block;font-size:12px;font-weight:600;color:var(--acc);background:var(--acc-soft);padding:1px 8px;border-radius:999px;margin-left:6px;vertical-align:2px}
 /* life */
-.stamps{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0 6px}
-.stamp{width:150px;padding:16px 12px;border:2px solid var(--acc);border-radius:10px;text-align:center;transform:rotate(var(--r));transition:transform .25s;background:var(--panel);cursor:default}
-.stamp:hover{transform:rotate(0) scale(1.04)}
+.stamps{display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px;margin:14px 0 6px}
+.stamp{width:160px;padding:10px 10px 12px;border:2px solid var(--acc);border-radius:10px;text-align:center;transform:rotate(var(--r));transition:transform .25s,box-shadow .25s;background:var(--panel);cursor:default;font:inherit;color:var(--ink)}
+.stamp.has-photo{cursor:pointer;padding:8px 8px 12px;background:#fbf9f5;border-color:#d8cfc2;box-shadow:0 6px 14px -8px rgba(40,30,20,.35)}
+.stamp.has-photo b{color:#29251f}.stamp.has-photo small{color:#6c645a}
+.stamp img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:4px;margin-bottom:10px;background:#ddd5c9}
+.stamp.next{padding-top:40px;padding-bottom:40px}
+.stamp .count{position:absolute;top:14px;right:14px;font-size:11px;font-weight:600;color:#fff;background:rgba(0,0,0,.55);padding:1px 7px;border-radius:999px}
+.stamp{position:relative}
+/* photo viewer */
+dialog.viewer{border:0;padding:0;background:transparent;max-width:min(92vw,1100px);max-height:92vh;overflow:visible}
+dialog.viewer::backdrop{background:rgba(15,12,10,.82)}
+.viewer figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+.viewer img{max-width:min(92vw,1100px);max-height:82vh;border-radius:10px;display:block;object-fit:contain}
+.viewer figcaption{color:#f3efe8;font-size:16px;display:flex;align-items:center;gap:14px}
+.viewer .vbtn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);color:#fff;font-size:22px;cursor:pointer;display:grid;place-items:center}
+.viewer .close{position:absolute;top:-14px;right:-14px}
+.stamp:hover,.stamp:focus-visible{transform:rotate(0) scale(1.04)}
 .stamp b{display:block;font-family:Manrope,sans-serif;font-size:16px;line-height:1.2}
 .stamp small{display:block;font-size:12px;color:var(--mut);margin-top:6px}
 .stamp svg{width:34px;height:34px;color:var(--acc);margin-bottom:6px}
 .stamp.next{border-style:dashed;opacity:.85}
-.life{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.life{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.now{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:15px}
+.now small{display:block;color:var(--mut);font-size:13px;margin-bottom:2px}
+.now a{font-weight:600}
+.now iframe{display:block;width:100%;height:152px;border:0;border-radius:12px;margin-top:6px}
 .life .card h3{display:flex;align-items:center;gap:10px}
 .life .card svg{width:22px;height:22px;color:var(--acc);flex:none}
 .travel{grid-column:1/-1}
@@ -130,8 +164,8 @@ nav.top .me{font-family:Manrope,sans-serif;font-size:18px;font-weight:700;color:
 .cl small{color:var(--mut);font-size:14px}
 footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
 .hide{display:none!important}
-@media(max-width:860px){.feat,.contact,.garden{grid-template-columns:1fr}.job{grid-template-columns:1fr;gap:4px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div{padding-bottom:12px}.life{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){.grid,.skills,.life{grid-template-columns:1fr}.themes{grid-template-columns:1fr 1fr}.th .lbl span:last-child{display:none}.stamp{width:calc(50% - 7px)}.picks{gap:4px}.picks button{min-height:92px;font-size:11.5px;padding:6px 2px}.picks button svg{width:26px;height:34px}}
+@media(max-width:860px){.feat,.contact,.garden{grid-template-columns:1fr}.job{grid-template-columns:1fr;gap:4px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div{padding-bottom:12px}}
+@media(max-width:640px){.grid,.skills,.life,.groups{grid-template-columns:1fr}.themes{grid-template-columns:1fr 1fr}.th .lbl span:last-child{display:none}.stamp{width:calc(50% - 7px)}.stamp.next{padding-top:28px;padding-bottom:28px}.picks{gap:4px}.picks button{min-height:92px;font-size:11.5px;padding:6px 2px}.picks button svg{width:26px;height:34px}}
 @media(max-width:600px){.links{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tiles i,.stamp,body{transition:none}}
 </style>
@@ -139,7 +173,7 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color
 <body>
 <nav class="top"><div class="wrap">
   <a class="me" href="#top">Mounika Sri Ramesh Babu</a>
-  <div class="links"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#life">Life</a><a href="#garden">Garden</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#leadership">Leadership</a><a href="#life">Life</a><a href="#garden">Garden</a><a href="#contact">Contact</a></div>
   <button class="toggle" id="theme" type="button" aria-label="Switch between light and dark mode"></button>
 </div></nav>
 
@@ -210,7 +244,7 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color
       </ul>
       <div class="award">
         <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 4h16l-4 14h-8z" fill="currentColor" opacity=".35"/><path d="M12 4h8l4 14M36 4h-8l-4 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="24" cy="31" r="13" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="24" cy="31" r="8.5" fill="currentColor" opacity=".2"/><path d="m24 24.5 2 4.2 4.6.6-3.4 3.2.9 4.5-4.1-2.3-4.1 2.3.9-4.5-3.4-3.2 4.6-.6z" fill="currentColor"/></svg>
-        <div><b>EY Client Extraordinaire Award</b><span>For leading ITGC and SOX testing across 50+ applications</span></div>
+        <div><b>EY Client Extraordinaire Award</b><span>For exceptional client delivery</span></div>
       </div>
     </div>
   </div>
@@ -249,12 +283,35 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color
     <article class="card"><div class="yr">Aug 2026 – May 2028</div><h3>Carnegie Mellon University</h3><p class="mut" style="margin-top:6px">MS, Information Security Policy &amp; Management · GPA 4.0/4.0</p><p class="sm">Information Security Management, Cyber Intelligence, Cloud Security, Statistical Reasoning with R</p></article>
     <article class="card"><div class="yr">Aug 2019 – Jun 2023</div><h3>RV College of Engineering</h3><p class="mut" style="margin-top:6px">BE, Electronics &amp; Communication Engineering · GPA 8.27/10</p><p class="sm">Data Structures &amp; Algorithms, Computer Networks &amp; Protocols, Embedded Systems, Python, C</p></article>
   </div>
-  <h3 style="margin:44px 0 6px">Community &amp; leadership</h3>
-  <ul class="list">
-    <li><span>Carnegie AI Safety Initiative (CASI): AI Governance Fellowship</span><span>2026 – present</span></li>
-    <li><span>OWASP Global AppSec USA: Volunteer</span><span>2026</span></li>
-    <li><span>Three Rivers Information Security Symposium: Volunteer</span><span>2026</span></li>
-  </ul>
+</div></section>
+
+<section class="band" id="leadership"><div class="wrap">
+  <h2>Leadership &amp; engagement</h2>
+  <p class="lead-intro mut">Outside of client work, I've always made time to volunteer, build things with a team, and learn from the security community. Here's the longer version of what fits on one line of my resume.</p>
+  <div class="groups">
+    <article class="group">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5z"/><path d="M7 10.5V16c0 1.5 2.5 3 5 3s5-1.5 5-3v-5.5"/></svg>At Carnegie Mellon</h3>
+      <div class="item"><div class="row"><b>Carnegie AI Safety Initiative (CASI)</b><span class="yr">2026 – present</span></div><div class="role">AI Governance Fellowship</div><p>Part of CMU's AI safety community, focused on the governance side of AI systems. Through CASI, I also joined the Gray Swan AI Jailbreak-athon, where our team landed three successful jailbreaks.</p></div>
+    </article>
+    <article class="group">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M21 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>Security conferences</h3>
+      <p class="role" style="margin:0 0 4px">I've been loving going to conferences as I learn more about information security.</p>
+      <div class="item"><div class="row"><b>OWASP Global AppSec USA</b><span class="yr">2026</span></div><div class="role">Volunteer</div></div>
+      <div class="item"><div class="row"><b>Three Rivers Information Security Symposium</b><span class="yr">2026</span></div><div class="role">Volunteer</div></div>
+      <div class="item"><div class="row"><b>WiCyS 2027, Denver</b><span class="soon">Upcoming</span><span class="yr">Spring 2027</span></div><div class="role">Women in CyberSecurity conference</div></div>
+    </article>
+    <article class="group">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg>Volunteering</h3>
+      <div class="item"><div class="row"><b>EY Ripples</b><span class="yr">2024 – 2026</span></div><div class="role">Mentor &amp; Volunteer</div><p>Mentored students in career planning and skills, and led sustainability initiatives.</p></div>
+      <div class="item"><div class="row"><b>Child Rights and You (CRY)</b><span class="yr">2024 – 2026</span></div><div class="role">Community Volunteer</div><p>Supported fundraising, community outreach and advocacy for children's rights.</p></div>
+      <div class="item"><div class="row"><b>DIKSHA</b><span class="yr">Undergrad</span></div><div class="role">Content creator</div><p>Created math content for middle school students, and built physics question banks for students preparing for board and entrance exams.</p></div>
+    </article>
+    <article class="group">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg>Undergrad teams &amp; clubs</h3>
+      <div class="item"><div class="row"><b>Team Chimera</b><span class="yr">2019 – 2023</span></div><div class="role">Safety Circuit Engineer</div><p>Engineered electrical safety circuits for the team's electric vehicle. We placed 4th in the FSEV Concept Challenge 2021.</p></div>
+      <div class="item"><div class="row"><b>Carv ACCESS, RVCE's filmmaking club</b><span class="yr">2019 – 2022</span></div><div class="role">Head of Production &amp; Design</div><p>Led production for Sequence 2020, our annual film fest, and helped organize the event. Made short films for the club's YouTube channel, managed production workflows and trained juniors.</p></div>
+    </article>
+  </div>
 </div></section>
 
 <section class="band" id="life"><div class="wrap">
@@ -264,22 +321,20 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color
       <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/><circle cx="12" cy="12" r="10"/></svg>Travel</h3>
       <p style="margin-top:10px">I'm lucky to have made it to three cities on my list in my first semester. Next, I want to start collecting US national parks. Yosemite was beautiful. This spring I'm heading to Denver for the Women in CyberSecurity (WiCyS) 2027 conference, and I'm hoping to see Rocky Mountain National Park while I'm there.</p>
       <div class="stamps" id="stamps"></div>
-    </article>
-    <article class="card">
-      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Music &amp; dance</h3>
-      <p style="margin-top:10px">I trained as a Bharatanatyam dancer. These days I mostly listen, to everything: Carnatic, folk, K-pop, English pop, even songs from the 1950s.</p>
+      <dialog class="viewer" id="viewer" aria-label="Travel photo">
+        <button class="vbtn close" id="vclose" type="button" aria-label="Close">×</button>
+        <figure><img id="vimg" alt=""><figcaption><button class="vbtn" id="vprev" type="button" aria-label="Previous photo">‹</button><span id="vcap"></span><button class="vbtn" id="vnext" type="button" aria-label="Next photo">›</button></figcaption></figure>
+      </dialog>
     </article>
     <article class="card">
       <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>Reading</h3>
-      <p style="margin-top:10px">Every January I start the year reading a lot, and then life gets busy. I'm in a bit of a slump right now, so recommendations are welcome.</p>
+      <p style="margin-top:10px">I was an avid reader growing up, the kind who had several books going at once. I've slowed down since, but I'm getting back into the habit. Here's what I'm reading right now, so feel free to hold me accountable.</p>
+      <div class="now hide" id="nowReading"></div>
     </article>
-    <article class="card">
-      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0zM8 7c0-2 2-2 2-4M12 7c0-2 2-2 2-4M16 7c0-2 2-2 2-4"/></svg>Cooking</h3>
-      <p style="margin-top:10px">Something I picked up after moving to the US. When I have the time, I really enjoy it.</p>
-    </article>
-    <article class="card">
-      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M5 5c4 3 4 11 0 14M19 5c-4 3-4 11 0 14"/></svg>Sports</h3>
-      <p style="margin-top:10px">IPL, and CSK all the way. I used to follow Formula 1 too, before grad school took over my weekends.</p>
+    <article class="card" id="musicCard">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Music &amp; dance</h3>
+      <p style="margin-top:10px">I trained as a Bharatanatyam dancer. These days I mostly listen, to everything: Carnatic, folk, K-pop, English pop, even songs from the 1950s.</p>
+      <div class="now hide" id="nowPlaying"></div>
     </article>
   </div>
 </div></section>
@@ -304,8 +359,7 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color
   </div>
   <div class="cl">
     <button type="button" id="copy" data-email="mrameshb@andrew.cmu.edu"><span>mrameshb@andrew.cmu.edu</span><small id="copied">Copy email</small></button>
-    <!-- EDIT ME: replace the LinkedIn address below with your profile URL, then remove the "hide" class -->
-    <a class="hide" id="linkedin" href="https://www.linkedin.com/in/your-profile"><span>LinkedIn</span><small>↗</small></a>
+    <a id="linkedin" href="https://www.linkedin.com/in/mounikasri"><span>LinkedIn</span><small>↗</small></a>
     <a href="https://github.com/mounikasramesh"><span>GitHub</span><small>↗</small></a>
     <a href="resume.pdf"><span>Resume</span><small>PDF</small></a>
   </div>
@@ -315,6 +369,15 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color
 
 <script>
 {
+  // ---------------------------------------------------------------
+  // What I'm reading and listening to. Edit these and push to update.
+  // Leave a title or link blank to hide that line.
+  // "link" can be any page: Goodreads, StoryGraph, Spotify, YouTube...
+  // A Spotify track, album or playlist link shows a playable player.
+  const NOW = {
+    reading:   { title: "", author: "", link: "" },
+    listening: { title: "", artist: "", link: "" },
+  };
   // ---------------------------------------------------------------
   // Shared garden storage. Leave blank and each visitor only sees their
   // own flower. Fill in from your Supabase project (see SETUP.md) to make
@@ -346,11 +409,38 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color
   // ---- travel stamps
   const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
   const PEAK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 20 9 8l4 6 3-4 6 10z"/></svg>';
+  // Travel stamps. Photos live in /photos. To add a place, add a row and its photos.
   const STAMPS = [
-    ["New York", "City · visited", PIN, 0], ["Washington, D.C.", "City · visited", PIN, 0], ["San Francisco", "City · visited", PIN, 0],
-    ["Yosemite", "National park · visited", PEAK, 0], ["Rocky Mountain", "National park · next, I hope", PEAK, 1],
+    { name: "New York", sub: "City · visited", icon: PIN, photos: ["photos/new-york-1.jpg"], thumb: "photos/new-york-thumb.jpg" },
+    { name: "Washington, D.C.", sub: "City · visited", icon: PIN, photos: ["photos/washington-dc-1.jpg"], thumb: "photos/washington-dc-thumb.jpg" },
+    { name: "San Francisco", sub: "City · visited", icon: PIN, photos: ["photos/san-francisco-1.jpg"], thumb: "photos/san-francisco-thumb.jpg" },
+    { name: "Yosemite", sub: "National park · visited", icon: PEAK, photos: ["photos/yosemite-1.jpg"], thumb: "photos/yosemite-thumb.jpg" },
+    { name: "Rocky Mountain", sub: "National park · next, I hope", icon: PEAK, next: true },
   ];
-  $("stamps").innerHTML = STAMPS.map(([n, s, ic, next], i) => `<div class="stamp${next ? " next" : ""}" style="--r:${[-3, 2, -1.5, 3, -2][i]}deg">${ic}<b>${n}</b><small>${s}</small></div>`).join("");
+  const tilt = [-3, 2, -1.5, 3, -2, 1.5];
+  $("stamps").innerHTML = STAMPS.map((p, i) => p.photos
+    ? `<button type="button" class="stamp has-photo" data-i="${i}" style="--r:${tilt[i % tilt.length]}deg" aria-label="View photos of ${p.name}"><img src="${p.thumb}" alt="${p.name}" loading="lazy" width="360" height="450">${p.photos.length > 1 ? `<span class="count">${p.photos.length} photos</span>` : ""}<b>${p.name}</b><small>${p.sub}</small></button>`
+    : `<div class="stamp${p.next ? " next" : ""}" style="--r:${tilt[i % tilt.length]}deg">${p.icon}<b>${p.name}</b><small>${p.sub}</small></div>`).join("");
+
+  const viewer = $("viewer");
+  let vPlace = 0, vIdx = 0;
+  const showPhoto = () => {
+    const p = STAMPS[vPlace], n = p.photos.length;
+    $("vimg").src = p.photos[vIdx]; $("vimg").alt = `${p.name}, photo ${vIdx + 1} of ${n}`;
+    $("vcap").textContent = n > 1 ? `${p.name} · ${vIdx + 1} / ${n}` : p.name;
+    $("vprev").style.visibility = $("vnext").style.visibility = n > 1 ? "visible" : "hidden";
+  };
+  $("stamps").addEventListener("click", e => {
+    const b = e.target.closest(".has-photo"); if (!b) return;
+    vPlace = +b.dataset.i; vIdx = 0; showPhoto();
+    if (viewer.showModal) viewer.showModal(); else viewer.setAttribute("open", "");
+  });
+  const step = d => { const n = STAMPS[vPlace].photos.length; vIdx = (vIdx + d + n) % n; showPhoto(); };
+  $("vprev").addEventListener("click", () => step(-1));
+  $("vnext").addEventListener("click", () => step(1));
+  $("vclose").addEventListener("click", () => viewer.close());
+  viewer.addEventListener("click", e => { if (e.target === viewer) viewer.close(); });
+  viewer.addEventListener("keydown", e => { if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); });
 
   // ---- the garden
   const FLOWERS = ["Tulip", "Orchid", "Lily of the valley", "Rose", "Lavender", "Sunflower"];
@@ -487,6 +577,24 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color
   });
   load();
 
+
+
+  // ---- now reading / on repeat
+  const escH = v => String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const safeUrl = u => /^https:\/\//i.test(u || "") ? u : "";
+  const nameLink = (t, u) => safeUrl(u) ? `<a href="${escH(u)}" target="_blank" rel="noopener">${escH(t)}</a>` : `<b>${escH(t)}</b>`;
+  const R = NOW.reading;
+  if (R.title) {
+    $("nowReading").innerHTML = `<small>Currently reading</small>${nameLink(R.title, R.link)}${R.author ? ` by ${escH(R.author)}` : ""}`;
+    $("nowReading").classList.remove("hide");
+  }
+  const L = NOW.listening, sp = (safeUrl(L.link).match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|album|playlist|episode)\/([A-Za-z0-9]+)/) || []);
+  if (L.title || sp.length) {
+    let h = L.title ? `<small>Currently listening to</small>${nameLink(L.title, L.link)}${L.artist ? ` by ${escH(L.artist)}` : ""}` : "";
+    if (sp.length) h += `<iframe src="https://open.spotify.com/embed/${sp[1]}/${sp[2]}" loading="lazy" allow="encrypted-media" title="Spotify player"></iframe>`;
+    $("nowPlaying").innerHTML = h;
+    $("nowPlaying").classList.remove("hide");
+  }
 
   // ---- copy email
   const btn = $("copy"), lab = $("copied");
