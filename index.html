@@ -112,6 +112,12 @@ nav.top .me{font-family:Manrope,sans-serif;font-size:18px;font-weight:700;color:
 .stamp.has-photo b{color:#29251f}.stamp.has-photo small{color:#6c645a}
 .stamp img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:4px;margin-bottom:10px;background:#ddd5c9}
 .stamp.next{padding-top:40px;padding-bottom:40px}
+/* photos sit in the theme's warm monotone and bloom into colour on hover, focus or click */
+.stamp img{filter:grayscale(1) sepia(.32) contrast(.96) brightness(1.03);transition:filter .6s ease}
+.stamp.has-photo:hover img,.stamp.has-photo:focus-visible img{filter:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .stamp img{filter:grayscale(1) sepia(.22) contrast(.95) brightness(.92)}}
+:root[data-theme=dark] .stamp img{filter:grayscale(1) sepia(.22) contrast(.95) brightness(.92)}
+:root .stamp.has-photo:hover img,:root .stamp.has-photo:focus-visible img{filter:none}
 .stamp .count{position:absolute;top:14px;right:14px;font-size:11px;font-weight:600;color:#fff;background:rgba(0,0,0,.55);padding:1px 7px;border-radius:999px}
 .stamp{position:relative}
 /* photo viewer */
